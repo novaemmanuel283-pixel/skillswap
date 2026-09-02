@@ -21,12 +21,11 @@ const updateProfile = async (req, res) => {
     user.bio = req.body.bio !== undefined ? req.body.bio : user.bio;
 
     if (req.body.skillsToTeach) {
-      user.skillsToTeach = req.body.skillsToTeach;
+      user.skillsToTeach = req.body.skillsToTeach.split(',').map((s) => s.trim()).filter(Boolean);
     }
     if (req.body.skillsToLearn) {
-      user.skillsToLearn = req.body.skillsToLearn;
+      user.skillsToLearn = req.body.skillsToLearn.split(',').map((s) => s.trim()).filter(Boolean);
     }
-
     if (req.file) {
       user.profilePicture = req.file.path;
     }
@@ -96,23 +95,29 @@ const getMatches = async (req, res) => {
   try {
     const currentUser = req.user;
 
-    const potentialMatches = await User.find({
+    // Normalize current user's skillsToLearn to lowercase for comparison
+    const learnSkillsLower = currentUser.skillsToLearn.map((s) => s.toLowerCase());
+
+    // Get all other users
+    const allUsers = await User.find({
       _id: { $ne: currentUser._id },
-      skillsToTeach: { $in: currentUser.skillsToLearn },
     }).select(
       '-password -verificationToken -verificationTokenExpires -resetPasswordToken -resetPasswordExpires'
     );
 
-    const scoredMatches = potentialMatches.map((user) => {
-      const overlap = user.skillsToTeach.filter((skill) =>
-        currentUser.skillsToLearn.includes(skill)
-      );
-      return {
-        user,
-        matchScore: overlap.length,
-        matchingSkills: overlap,
-      };
-    });
+    // Manually filter and score using case-insensitive comparison
+    const scoredMatches = allUsers
+      .map((user) => {
+        const overlap = user.skillsToTeach.filter((skill) =>
+          learnSkillsLower.includes(skill.toLowerCase())
+        );
+        return {
+          user,
+          matchScore: overlap.length,
+          matchingSkills: overlap,
+        };
+      })
+      .filter((match) => match.matchScore > 0);
 
     scoredMatches.sort((a, b) => b.matchScore - a.matchScore);
 

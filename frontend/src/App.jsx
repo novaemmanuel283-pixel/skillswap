@@ -13,9 +13,11 @@ import Browse from './pages/Browse';
 import Matches from './pages/Matches';
 import Bookings from './pages/Bookings';
 import Chat from './pages/Chat';
+import Admin from './pages/Admin';
+
 function App() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-paper">
       <Navbar />
       <Routes>
         <Route path="/" element={<Login />} />
@@ -77,6 +79,14 @@ function App() {
   element={
     <ProtectedRoute>
       <Chat />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/admin"
+  element={
+    <ProtectedRoute>
+      <Admin />
     </ProtectedRoute>
   }
 />

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import API from '../api/axios';
-
+import UserCard from '../components/UserCard';
 function Matches() {
   const [matches, setMatches] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -40,40 +40,12 @@ function Matches() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {matches.map(({ user, matchScore, matchingSkills }) => (
-            <Link
-              key={user._id}
-              to={`/users/${user._id}`}
-              className="bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition block"
-            >
-              <div className="flex justify-between items-start">
-                <div className="flex items-center gap-3">
-                  {user.profilePicture && (
-                    <img
-                      src={user.profilePicture}
-                      alt={user.name}
-                      className="w-12 h-12 rounded-full object-cover"
-                    />
-                  )}
-                  <div>
-                    <h3 className="font-semibold text-gray-800">{user.name}</h3>
-                    <p className="text-sm text-gray-500 capitalize">{user.role}</p>
-                  </div>
-                </div>
-                <span className="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full">
-                  {matchScore} match{matchScore !== 1 ? 'es' : ''}
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-1 mt-3">
-                {matchingSkills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full text-xs"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </Link>
+            <UserCard
+            key={user._id}
+            user={user}
+            matchScore={matchScore}
+            matchingSkills={matchingSkills}
+          />
           ))}
         </div>
       )}

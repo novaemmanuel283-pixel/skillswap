@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import API from '../api/axios';
 import { useAuth } from '../context/AuthContext';
+import AuthLayout from '../components/AuthLayout';
 
 function Login() {
   const [formData, setFormData] = useState({ email: '', password: '' });
@@ -31,61 +33,62 @@ function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-      <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
-        <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">
-          Log in to SkillSwap
-        </h2>
+    <AuthLayout
+      title="Welcome back to the exchange"
+      subtitle="Pick up right where your last trade left off."
+    >
+      <h2 className="font-display text-3xl font-semibold text-ink mb-1">Log in</h2>
+      <p className="text-ink/50 mb-6">Good to see you again</p>
 
-        {error && (
-          <div className="bg-red-100 text-red-700 p-3 rounded mb-4 text-sm">
-            {error}
-          </div>
-        )}
+      {error && (
+        <div className="bg-plum/10 text-plum p-3 rounded-lg mb-4 text-sm">
+          {error}
+        </div>
+      )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-            className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
-          <input
-            type="password"
-            name="password"
-            placeholder="Password"
-            value={formData.password}
-            onChange={handleChange}
-            required
-            className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          value={formData.email}
+          onChange={handleChange}
+          required
+          className="w-full border-2 border-ink/10 rounded-lg px-4 py-3 focus:outline-none focus:border-teal transition-colors"
+        />
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          value={formData.password}
+          onChange={handleChange}
+          required
+          className="w-full border-2 border-ink/10 rounded-lg px-4 py-3 focus:outline-none focus:border-teal transition-colors"
+        />
 
-          <div className="text-right">
-            <Link to="/forgot-password" className="text-sm text-blue-600 hover:underline">
-              Forgot password?
-            </Link>
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition disabled:opacity-50"
-          >
-            {loading ? 'Logging in...' : 'Log In'}
-          </button>
-        </form>
-
-        <p className="text-center text-sm text-gray-600 mt-4">
-          Don't have an account?{' '}
-          <Link to="/register" className="text-blue-600 hover:underline">
-            Sign up
+        <div className="text-right">
+          <Link to="/forgot-password" className="text-sm text-teal hover:underline">
+            Forgot password?
           </Link>
-        </p>
-      </div>
-    </div>
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full bg-ink text-paper py-3 rounded-lg hover:bg-teal transition-colors disabled:opacity-50 flex items-center justify-center gap-2 font-medium"
+        >
+          {loading ? 'Logging in...' : 'Log in'}
+          {!loading && <ArrowRight size={16} />}
+        </button>
+      </form>
+
+      <p className="text-center text-sm text-ink/50 mt-6">
+        Don't have an account?{' '}
+        <Link to="/register" className="text-teal hover:underline font-medium">
+          Sign up
+        </Link>
+      </p>
+    </AuthLayout>
   );
 }
 

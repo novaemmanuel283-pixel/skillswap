@@ -1,1 +1,37 @@
 @import "tailwindcss";
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #17213A;
+  --color-paper: #F5F4F1;
+  --color-teal: #1F8A70;
+  --color-teal-light: #E4F2ED;
+  --color-amber: #E2A63B;
+  --color-amber-light: #FBF1DF;
+  --color-plum: #8B3A55;
+
+  --font-display: "Fraunces", serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+body {
+  background-color: var(--color-paper);
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
